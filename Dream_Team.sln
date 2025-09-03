@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dream_Team", "Dream_Team\Dream_Team.csproj", "{33EC571A-8118-4084-A353-F025B1A79AD7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{33EC571A-8118-4084-A353-F025B1A79AD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33EC571A-8118-4084-A353-F025B1A79AD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33EC571A-8118-4084-A353-F025B1A79AD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33EC571A-8118-4084-A353-F025B1A79AD7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
