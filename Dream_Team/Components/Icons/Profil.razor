@@ -1,0 +1,507 @@
+﻿@page "/Account"
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="/" class="logo-link" style="text-decoration:none; color:inherit;">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">Coffee<span>Roast</span> & More</div>
+                </div>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="http://localhost:5125/">Главная</a></li>
+                    <li><a href="http://localhost:5125/Catalog">Каталог</a></li>
+                    <li><a href="http://localhost:5125/About_us">О нас</a></li>
+                    <li><a href="http://localhost:5125/Feedbeak">Отзывы</a></li>
+                    <li><a href="http://localhost:5125/Blog">Блог</a></li>
+                    <li><a href="#contacts-section">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-cart">
+                    <a href="http://localhost:5125/Search"><i class="fas fa-search"></i></a>
+                    <a href="http://localhost:5125/basket"><i class="fas fa-shopping-cart"></i></a>
+                    <a href="http://localhost:5125/Account"><i class="fas fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="header-actions">
+    <div class="search-cart">
+        <a href="http://localhost:5125/Search"><i class="fas fa-search"></i></a>
+        <a href="http://localhost:5125/basket"><i class="fas fa-shopping-cart"></i></a>
+        <a href="http://localhost:5125/Account"><i class="fas fa-user"></i></a>
+    </div>
+</div>
+    
+    <title>Кофейный профиль</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+<div class="container">
+    <section class="profile-section">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="user-info">
+                    <div class="avatar"></div>
+                    <h2 class="user-name">Анна Кофейная</h2>
+                    <p class="user-status">Кофейный гурман</p>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <span class="stat-number">47</span>
+                        <span class="stat-label">Заказов</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">23</span>
+                        <span class="stat-label">В избранном</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Награды</span>
+                    </div>
+                </div>
+
+                <ul class="profile-menu">
+                    <li><a href="#"><i>👤</i> Личные данные</a></li>
+                    <li><a href="/History"><i>📦</i> История заказов</a></li>
+                    
+                </ul>
+            </div>
+
+            <div class="profile-main">
+                <div class="order-history">
+                    <h2 class="section-title">Последние заказы</h2>
+
+                    <div class="order-card">
+                        <div class="order-info">
+                            <h3>Эспрессо и капучино</h3>
+                            <span class="order-date">25 ноября 2023</span>
+                        </div>
+                        <span class="order-status">Доставлен</span>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-info">
+                            <h3>Латте макиато x2</h3>
+                            <span class="order-date">23 ноября 2023</span>
+                        </div>
+                        <span class="order-status">Доставлен</span>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-info">
+                            <h3>Набор кофе в зернах</h3>
+                            <span class="order-date">20 ноября 2023</span>
+                        </div>
+                        <span class="order-status">В пути</span>
+                    </div>
+                </div>
+
+                <div class="favorites">
+                    <h2 class="section-title">Избранные товары</h2>
+
+                    <div class="favorites-grid">
+                        <div class="favorite-item">
+                            <div class="favorite-img">☕</div>
+                            <div class="favorite-content">
+                                <h3>Эфиопский Мокко</h3>
+                                <p class="favorite-price">950 ₽</p>
+                            </div>
+                        </div>
+
+                        <div class="favorite-item">
+                            <div class="favorite-img">☕</div>
+                            <div class="favorite-content">
+                                <h3>Колумбия Супремо</h3>
+                                <p class="favorite-price">890 ₽</p>
+                            </div>
+                        </div>
+
+                        <div class="favorite-item">
+                            <div class="favorite-img">☕</div>
+                            <div class="favorite-content">
+                                <h3>Кения АА</h3>
+                                <p class="favorite-price">1100 ₽</p>
+                            </div>
+                        </div>
+
+                        <div class="favorite-item">
+                            <div class="favorite-img">☕</div>
+                            <div class="favorite-content">
+                                <h3>Гватемала Антигуа</h3>
+                                <p class="favorite-price">1020 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        color: #5C3D2E;
+        background-color: #F9F5EB;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+        background: linear-gradient(to right, #5C3D2E, #7D5A50);
+        padding: 20px 0;
+        box-shadow: 0 2px 10px rgba(92, 61, 46, 0.2);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo-icon {
+        width: 50px;
+        height: 50px;
+        background: #E0C097;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 15px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .logo-icon:before {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: #5C3D2E;
+        border-radius: 50%;
+    }
+
+    .logo-icon:after {
+        content: '';
+        position: absolute;
+        top: 10px;
+        width: 15px;
+        height: 15px;
+        background: #E0C097;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .logo-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #F9F5EB;
+    }
+
+    .logo-text span {
+        color: #E0C097;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+    }
+
+    nav ul li {
+        margin-left: 25px;
+    }
+
+    nav ul li a {
+        color: #F9F5EB;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #E0C097;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-cart {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-cart a {
+        color: #F9F5EB;
+        margin-left: 20px;
+        font-size: 18px;
+        transition: color 0.3s;
+    }
+
+    .search-cart a:hover {
+        color: #E0C097;
+    }
+
+    /* Profile Section */
+    .profile-section {
+        padding: 60px 0;
+    }
+
+    .profile-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(92, 61, 46, 0.15);
+    }
+
+    .profile-sidebar {
+        flex: 1;
+        min-width: 300px;
+        background: linear-gradient(to bottom, #7D5A50, #5C3D2E);
+        color: #F9F5EB;
+        padding: 40px;
+    }
+
+    .profile-main {
+        flex: 2;
+        min-width: 500px;
+        padding: 40px;
+    }
+
+    .user-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #E0C097;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 50px;
+        color: #5C3D2E;
+        position: relative;
+        overflow: hidden;
+        border: 4px solid #E0C097;
+    }
+
+    .avatar:after {
+        content: '☕';
+        position: absolute;
+    }
+
+    .user-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        margin-bottom: 5px;
+        color: #F9F5EB;
+    }
+
+    .user-status {
+        color: #E0C097;
+        font-style: italic;
+    }
+
+    .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        margin: 30px 0;
+        border-top: 1px solid rgba(240, 229, 207, 0.3);
+        border-bottom: 1px solid rgba(240, 229, 207, 0.3);
+        padding: 20px 0;
+    }
+
+    .stat {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #E0C097;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #F9F5EB;
+    }
+
+    .profile-menu {
+        list-style: none;
+        margin-top: 30px;
+    }
+
+    .profile-menu li {
+        margin-bottom: 15px;
+    }
+
+    .profile-menu a {
+        color: #F9F5EB;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        transition: color 0.3s;
+    }
+
+    .profile-menu a:hover {
+        color: #E0C097;
+    }
+
+    .profile-menu i {
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 24px;
+        color: #5C3D2E;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #E0C097;
+    }
+
+    .order-history {
+        margin-bottom: 40px;
+    }
+
+    .order-card {
+        background: #F9F5EB;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 10px rgba(92, 61, 46, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .order-info h3 {
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 5px;
+        color: #5C3D2E;
+    }
+
+    .order-date {
+        color: #7D5A50;
+        font-size: 14px;
+    }
+
+    .order-status {
+        background: #E0C097;
+        color: #5C3D2E;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .favorites-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .favorite-item {
+        background: #F9F5EB;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(92, 61, 46, 0.1);
+        transition: transform 0.3s;
+    }
+
+    .favorite-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .favorite-img {
+        height: 140px;
+        background: #5C3D2E;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #E0C097;
+        font-size: 40px;
+    }
+
+    .favorite-content {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .favorite-content h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: #5C3D2E;
+    }
+
+    .favorite-price {
+        color: #7D5A50;
+        font-weight: 500;
+    }
+
+    /* Responsive */
+    {
+    .profile-container {
+        flex-direction: column;
+    }
+
+    .profile-sidebar, .profile-main {
+        min-width: 100%;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        margin: 20px 0;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 0 10px;
+    }
+    }
+</style>
+@code {
+    
+}

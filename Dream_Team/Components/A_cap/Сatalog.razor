@@ -30,25 +30,25 @@
     <div class="catalog-content">
         <div class="filters">
             <h3>Фильтры</h3>
-            <div class="filter-group">
+            @*<div class="filter-group">
                 <label>
-                    <input type="checkbox" /> В наличии
+                    <input @bind="FilterInStock" type="checkbox" /> В наличии
                 </label>
-            </div>
+            </div>*@
             <div class="filter-group">
                 <label>Цена:</label>
                 <input type="range" min="0" max="2000" />
             </div>
             <div class="filter-group">
                 <label>Сорт:</label>
-                <select style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #E0C097; margin-top: 5px;">
-                    <option>Все сорта</option>
-                    <option>Арабика</option>
-                    <option>Робуста</option>
-                    <option>Бленд</option>
+                <select @bind="SearchOption" style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #E0C097; margin-top: 5px;">
+                    <option value="">Все сорта</option>
+                    <option value="Арабика">Арабика</option>
+                    <option value="Робуста">Робуста</option>
+                    <option value="Бленд">Бленд</option>
                 </select>
             </div>
-            <div class="filter-group">
+            @*<div class="filter-group">
                 <label>Обжарка:</label>
                 <select style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #E0C097; margin-top: 5px;">
                     <option>Любая</option>
@@ -56,7 +56,7 @@
                     <option>Средняя</option>
                     <option>Тёмная</option>
                 </select>
-            </div>
+            </div>*@
         </div>
 
         <div class="coffee-grid">
@@ -108,7 +108,10 @@
 @code
 {
     public string? SearchOption { get; set; } = null;
+    public bool FilterInStock { get; set; }
     public List<Coffee> _coffiesLists = new List<Coffee>();
+    public List<Coffee> _coffiesFiltred = new List<Coffee>();
+
 
     protected override void OnInitialized()
     {
@@ -117,12 +120,7 @@
 
     private void LoadingListCoffies()
     {
-        _coffiesLists = coffeService.GetCoffees(SearchOption);
-        Console.WriteLine(SearchOption);
-        foreach (var c in _coffiesLists)
-        {
-            Console.WriteLine(c);
-        }
+        _coffiesLists = coffeService.GetCoffees(SearchOption/*, FilterInStock*/);
     }
 }
 </body>
