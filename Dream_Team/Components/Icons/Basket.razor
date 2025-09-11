@@ -1,16 +1,15 @@
-﻿@page "/"
+﻿@page "/Basket"
+@using CoffeeRoast.Models
+@using Dream_Team.Components.Services
+@inject CartService CartService
+@inject NavigationManager Navigation
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoffeeRoast & More - Интернет-магазин кофе</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-</head>
-<body>
+<title>CoffeeRoast & More - Интернет-магазин кофе</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<PageTitle>CoffeeRoast & More</PageTitle>
+
 <header>
     <div class="container">
         <div class="header-content">
@@ -21,19 +20,25 @@
 
             <nav>
                 <ul>
-                    <li><a href="#">Главная</a></li>
-                    <li><a href="#">Каталог</a></li>
-                    <li><a href="#">О нас</a></li>
-                    <li><a href="#">Блог</a></li>
-                    <li><a href="#">Контакты</a></li>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/catalog">Каталог</a></li>
+                    <li><a href="/about">О нас</a></li>
+                    <li><a href="/reviews">Отзывы</a></li>
+                    <li><a href="/blog">Блог</a></li>
+                    <li><a href="/contacts">Контакты</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
                 <div class="search-cart">
-                    <a href="#"><i class="fas fa-search"></i></a>
-                    <a href="#"><i class="fas fa-shopping-cart"></i></a>
-                    <a href="#"><i class="fas fa-user"></i></a>
+                    <a href="/search"><i class="fas fa-search"></i></a>
+                    <a href="/cart"><i class="fas fa-shopping-cart"></i>
+                        @if (CartService.GetItemsCount() > 0)
+                        {
+                            <span class="cart-count">@CartService.GetItemsCount()</span>
+                        }
+                    </a>
+                    <a href="/account"><i class="fas fa-user"></i></a>
                 </div>
             </div>
         </div>
@@ -44,9 +49,9 @@
 <section class="hero">
     <div class="container">
         <div class="hero-content">
-            <h1>Свежеобжаренный кофе премиум-класса</h1>
+            <h1>Свежеобжаренный кофе премиум-класса </h1>
             <p>Откройте для себя уникальные вкусы и ароматы кофе со всего мира. Только свежая обжарка и бережная доставка.</p>
-            <a href="#" class="btn">В каталог</a>
+            <a href="#products" class="btn">В каталог</a>
         </div>
     </div>
 </section>
@@ -100,8 +105,7 @@
     </div>
 </section>
 
-<!-- Products Section -->
-<section class="products">
+<section class="products" id="products">
     <div class="container">
         <h2 class="section-title">Популярные товары</h2>
 
@@ -120,8 +124,8 @@
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star-half-alt"></i>
-                    </div>
-                    <a href="#" class="btn">В корзину</a>
+                    </div>  
+                    <button class="btn" @onclick="@(() => AddToCart(1, "Эфиопия Иргачеф", 890, "fas fa-coffee"))">В корзину</button>
                 </div>
             </div>
 
@@ -140,7 +144,7 @@
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <a href="#" class="btn">В корзину</a>
+                    <button class="btn" @onclick="@(() => AddToCart(2, "Колумбия Супремо", 850, "fas fa-coffee"))">В корзину</button>
                 </div>
             </div>
 
@@ -159,7 +163,7 @@
                         <i class="fas fa-star"></i>
                         <i class="far fa-star"></i>
                     </div>
-                    <a href="#" class="btn">В корзину</a>
+                    <button class="btn" @onclick="@(() => AddToCart(3, "Турка медная", 1590, "fas fa-mug-hot"))">В корзину</button>
                 </div>
             </div>
         </div>
@@ -176,7 +180,7 @@
 
             <p>Все наши продукты проходят строгий контроль качества, а команда экспертов постоянно работает над созданием идеальных купажей.</p>
 
-            <a href="#" class="btn">Узнать больше</a>
+            <a href="/about" class="btn">Узнать больше</a>
         </div>
     </div>
 </section>
@@ -221,9 +225,22 @@
         </div>
 
         <div class="copyright">
-            <p>&copy; 2023 CoffeeRoast & More. Все права защищены.</p>
+            <p>&copy; 2025 CoffeeRoast & More. Все права защищены.</p>
         </div>
     </div>
 </footer>
-</body>
-</html>
+
+@code {
+    private void AddToCart(int id, string name, decimal price, string imageClass)
+    {
+        CartService.AddItem(new CartItem
+        {
+            Id = id,
+            Name = name,
+            Price = price,
+            Quantity = 1,
+            ImageClass = imageClass
+        });
+    }
+}
+  

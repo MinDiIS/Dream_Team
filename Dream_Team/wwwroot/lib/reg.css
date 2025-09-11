@@ -1,0 +1,118 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #F9F5EB 0%, #E0C097 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.registration-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(92, 61, 46, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #5C3D2E;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #E0C097;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #5C3D2E;
+    background: #F9F5EB;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5C3D2E;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(92, 61, 46, 0.1);
+}
+
+input::placeholder {
+    color: #7D5A50;
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(45deg, #5C3D2E, #7D5A50);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(92, 61, 46, 0.3);
+    background: linear-gradient(45deg, #7D5A50, #5C3D2E);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+.login-link {
+    margin-top: 25px;
+    color: #5C3D2E;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #7D5A50;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+{
+    .registration-container {
+        padding: 30px 25px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    input {
+        padding: 12px 15px;
+    }
+
+    button {
+        padding: 14px;
+    }
+}

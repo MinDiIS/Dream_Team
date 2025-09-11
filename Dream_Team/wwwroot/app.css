@@ -128,9 +128,22 @@ nav ul li a:hover {
     text-align: center;
 }
 
+.centered-image {
+    display: block;      
+    margin: 20px auto;   
+    max-width: 100%;      
+    height: auto;         
+    border-radius: 8px;   
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
+}
+
 .hero-content {
     max-width: 800px;
     margin: 0 auto;
+}
+
+:focus {
+    outline: none;
 }
 
 .hero h1 {
@@ -383,5 +396,8 @@ nav ul li {
 
 .hero p {
     font-size: 18px;
+}]
+.tebe
+{
 }
 }

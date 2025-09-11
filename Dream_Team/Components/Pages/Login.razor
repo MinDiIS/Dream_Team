@@ -1,0 +1,69 @@
+﻿@page "/Login"
+
+@using CoffeeRoast.Models
+@inject NavigationManager NavigationManager
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Вход в систему</h2>
+            <p>Добро пожаловать в CoffeeRoast & More</p>
+        </div>
+
+        <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin" class="login-form">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <InputText @bind-Value="loginModel.Email" id="email" class="form-control" />
+                <ValidationMessage For="@(() => loginModel.Email)" />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <InputText type="password" @bind-Value="loginModel.Password" id="password" class="form-control" />
+                <ValidationMessage For="@(() => loginModel.Password)" />
+            </div>
+
+            <div class="form-group remember-me">
+                <input type="checkbox" @bind="loginModel.RememberMe" id="rememberMe" />
+                <label for="rememberMe">Запомнить меня</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" disabled="@isLoading">
+                @if (isLoading)
+                {
+                    <span>Вход...</span>
+                }
+                else
+                {
+                    <span>Войти</span>
+                }
+            </button>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger">@errorMessage</div>
+            }
+        </EditForm>
+
+        <div class="login-footer">
+            <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginModel loginModel = new();
+    private bool isLoading = false;
+    private string errorMessage;
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+    }
+
+}

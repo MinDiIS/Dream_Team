@@ -6,4 +6,11 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="ActivityPub.Server.AspNetCore" Version="0.1.0-snapshot.2024-10-13.21-01-46" />
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.4-beta1" />
+      <PackageReference Include="System.Net.Http" Version="4.3.4" />
+      <PackageReference Include="System.Net.Requests" Version="4.3.0" />
+    </ItemGroup>
+
 </Project>

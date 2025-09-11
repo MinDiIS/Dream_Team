@@ -1,0 +1,317 @@
+﻿@page "/Feedbeak"
+@using CoffeeRoast.Models
+@using Newtonsoft.Json
+@rendermode InteractiveServer
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">Coffee<span>Roast</span> & More</div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="http://localhost:5125/">Главная</a></li>
+                    <li><a href="http://localhost:5125/Catalog">Каталог</a></li>
+                    <li><a href="http://localhost:5125/About_us">О нас</a></li>
+                    <li><a href="http://localhost:5125/Feedbeak">Отзывы</a></li>
+                    <li><a href="http://localhost:5125/Blog">Блог</a></li>
+                    <li><a href="http://localhost:5125/Сontacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-cart">
+                    <a href="http://localhost:5125/Search"><i class="fas fa-search"></i></a>
+                    <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                    <a href="http://localhost:5125/Account"><i class="fas fa-user"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="feedback-page">
+    <div class="container">
+        <div class="section-title">
+            <h2>Отзывы наших клиентов</h2>
+            <p>Поделитесь своим мнением о нашем кофе</p>
+        </div>
+
+        <div class="feedback-form">
+            <div class="form-group">
+                <input type="text" class="feedback-input" placeholder="Напишите свой отзыв о нас" @bind="_newFeedBack.Text"/>
+                <input type="number" class="feedback-input" min="1" max="5" placeholder="Рейтинг от 1 до 5" @bind="_newFeedBack.Stars"/>
+                <button class="btn feedback-button" @onclick="Change">Оставить отзыв</button>
+            </div>
+        </div>
+
+        <div class="feedback-list">
+            @if (FeedBack.Count == 0)
+            {
+                <div class="no-feedback">
+                    <div class="no-feedback-icon">☕</div>
+                    <h3>Пока нет отзывов</h3>
+                    <p>Будьте первым, кто оставит отзыв!</p>
+                </div>
+            }
+            else
+            {
+                <div class="feedback-grid">
+                    @foreach (SavingCl item in FeedBack)
+                    {
+                        @if (BtnCheck)
+                        {
+                            <div class="feedback-card">
+                                <div class="feedback-content">
+                                    <p class="feedback-text">"@item.Text"</p>
+                                    <div class="star-rating">
+                                        @for (var i = 0; i < 5; i++)
+                                        {
+                                            @if (i <= item.Stars - 1)
+                                            {
+                                                <span class="star filled">★</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="star">☆</span>
+                                            }
+                                        }
+                                        <span class="rating-text">(@item.Stars из 5)</span>
+                                    </div>
+                                </div>
+                                <div class="feedback-actions">
+                                    <button class="btn-remove" @onclick="() => RemoveKeep(item)">
+                                        <span>×</span>
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    public bool BtnCheck { get; set; } = false;
+    public IList<SavingCl> FeedBack = new List<SavingCl>();
+    public int InputUs { get; set; }
+    private SavingCl _newFeedBack = new SavingCl();
+    const string path = "AllTasks.json";
+
+    protected override void OnInitialized()
+    {
+        OpenFile();
+    }
+
+    public void OpenFile()
+    {
+        if (File.Exists(path))
+        {
+            var json = File.ReadAllText(path);
+            FeedBack = JsonConvert.DeserializeObject<List<SavingCl>>(json)!;
+        }
+        else
+        {
+            SaveFile();
+        }
+    }
+
+    public void SaveFile()
+    {
+        var json = JsonConvert.SerializeObject(FeedBack);
+        File.WriteAllText(path, json);
+    }
+
+    private void Change()
+    {
+        if (_newFeedBack.Stars < 1 || _newFeedBack.Stars > 5 || string.IsNullOrEmpty(_newFeedBack.Text))
+        {
+            return;
+        }
+
+        FeedBack.Add(_newFeedBack);
+        _newFeedBack = new SavingCl();
+        SaveFile();
+        BtnCheck = true;
+    }
+
+    private void RemoveKeep(SavingCl item)
+    {
+        FeedBack.Remove(item);
+        SaveFile();
+    }
+
+    private void ActionWithItem(SavingCl pup, int i)
+    {
+        pup.Stars = i;
+    }
+}
+
+<style>
+.feedback-page {
+    padding: 80px 0;
+    background: linear-gradient(to bottom, #F9F5EB, #E0C097);
+    min-height: 100vh;
+}
+
+.feedback-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(92, 61, 46, 0.1);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+}
+
+.feedback-input {
+    padding: 15px;
+    border: 2px solid #E0C097;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #F9F5EB;
+    color: #5C3D2E;
+    transition: all 0.3s;
+}
+
+.feedback-input:focus {
+    outline: none;
+    border-color: #5C3D2E;
+    box-shadow: 0 0 10px rgba(92, 61, 46, 0.2);
+}
+
+.feedback-input::placeholder {
+    color: #7D5A50;
+}
+
+.feedback-button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.feedback-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(92, 61, 46, 0.3);
+}
+
+.feedback-list {
+    margin-top: 40px;
+}
+
+.no-feedback {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7D5A50;
+}
+
+.no-feedback-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.no-feedback h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    color: #5C3D2E;
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.feedback-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(92, 61, 46, 0.1);
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.feedback-card:hover {
+    transform: translateY(-5px);
+}
+
+.feedback-content {
+    margin-bottom: 15px;
+}
+
+.feedback-text {
+    font-style: italic;
+    color: #5C3D2E;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.star-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.star {
+    font-size: 24px;
+    color: #E0C097;
+}
+
+.star.filled {
+    color: #FFD700;
+}
+
+.rating-text {
+    margin-left: 10px;
+    color: #7D5A50;
+    font-weight: 500;
+}
+
+.feedback-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #7D5A50;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.btn-remove:hover {
+    color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+}
+
+@@media (max-width: 768px) {
+    .form-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .feedback-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .feedback-card {
+        padding: 20px;
+    }
+}
+</style>}

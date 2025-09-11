@@ -1,10 +1,14 @@
 using Dream_Team.Components;
+using Dream_Team.Components.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddTransient<CartService>();
+builder.Services.AddSingleton<CoffeService>();
 
 var app = builder.Build();
 
